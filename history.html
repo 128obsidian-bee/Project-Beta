@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request History | LYFJSHS Teachers Leave Request System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="history">
+  <header class="topbar">
+    <div class="inner">
+      <div class="brand">Teachers Leave Request<small>Luis Y. Ferrer Jr. Senior High School (LYFJSHS)</small></div>
+      <nav aria-label="Main">
+        <a href="index.html">File Leave</a>
+        <a href="status.html">Check status</a>
+        <a href="approver.html">Approver dashboard</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <a class="back-link" href="approver.html">&larr; Back to approver dashboard</a>
+    <h1>Request history</h1>
+    <p class="lead">View approved and rejected requests saved in this browser.</p>
+    <section class="panel approver-panel" aria-label="Reviewed leave requests">
+      <div id="approver-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      <div id="approver-requests" class="request-list" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
