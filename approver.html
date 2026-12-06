@@ -6,6 +6,726 @@
   <title>Approver Dashboard | LYFJSHS Teachers Leave Request System</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <style>/* ============================
+   Production Theme — White & #1c1c1c
+   LYFJSHS Teachers Leave Request System
+   ============================ */
+
+/* ----- Reset & Base ----- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  background: #f4f5f7;
+  color: #1c1c1c;
+  line-height: 1.6;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ----- Topbar ----- */
+.topbar {
+  background: #1c1c1c;
+  color: #ffffff;
+  padding: 0 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.topbar .brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.topbar .brand small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 400;
+  opacity: 0.75;
+  letter-spacing: 0;
+  margin-top: -2px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.topbar nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.topbar nav a[aria-current="page"] {
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+/* ----- Main Layout ----- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #1c1c1c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin-bottom: 4px;
+}
+
+.lead {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Panel (Form & Calendar) ----- */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+aside.panel {
+  overflow: hidden;
+}
+
+aside.panel h2 {
+  background: #1c1c1c;
+  color: #ffffff;
+  text-align: center;
+  margin: -22px -22px 18px;
+  padding: 14px 22px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ----- Fieldset ----- */
+fieldset {
+  border: none;
+  margin-bottom: 20px;
+}
+
+fieldset:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ----- Labels ----- */
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1c1c1c;
+  margin-bottom: 4px;
+  margin-top: 14px;
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+/* ----- Inputs, Selects, Textarea ----- */
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1c1c1c;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1c1c1c;
+  box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231c1c1c' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ----- Row (side-by-side fields) ----- */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.row label {
+  margin-top: 0;
+}
+
+/* ----- Phone input group ----- */
+.phone {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.phone:focus-within {
+  border-color: #1c1c1c;
+  box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.12);
+}
+
+.phone .prefix {
+  padding: 0 4px 0 12px;
+  font-weight: 600;
+  color: #1c1c1c;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.phone input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 12px 10px 4px;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+.phone input:focus-visible {
+  outline: none;
+}
+
+.phone input:focus {
+  box-shadow: none;
+}
+
+/* ----- Checkbox labels (approvers) ----- */
+.approvers {
+  display: flex;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1c1c1c;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 6px;
+}
+
+/* ----- Button ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: #1c1c1c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 18px;
+}
+
+.btn:hover {
+  background: #333333;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+/* ----- Calendar ----- */
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-head strong {
+  font-size: 0.95rem;
+  color: #1c1c1c;
+}
+
+.cal-head button {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  color: #1c1c1c;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-head button:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.cal-head button:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.dow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #999;
+  padding: 6px 0;
+  text-transform: uppercase;
+}
+
+.day {
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #f9f9f9;
+  color: #1c1c1c;
+  cursor: pointer;
+}
+
+.day:hover:not(:disabled),
+.day.selected {
+  border-color: #1c1c1c;
+  background: #e8e8e8;
+}
+
+.day:disabled {
+  color: #aaa;
+  background: #f3f3f3;
+  cursor: not-allowed;
+}
+
+.day.full:disabled {
+  color: #a83232;
+  background: #ffebee;
+  border-color: #f1c3c3;
+}
+
+.day.past:disabled {
+  color: #aaa;
+  background: #f3f3f3;
+  border-color: transparent;
+}
+
+.day.free {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.day.full {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.legend-dot.free {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
+
+.legend-dot.full {
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+}
+
+/* ----- Form feedback and status lookup ----- */
+.form-message,
+.status-result {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #b7dfbd;
+  border-radius: 8px;
+  background: #eff8f0;
+  color: #245b2a;
+}
+
+.form-message a {
+  font-weight: 600;
+}
+
+.form-message.error,
+.status-result.error {
+  border-color: #e5b8b8;
+  background: #fff1f1;
+  color: #8b2525;
+}
+
+.status-panel {
+  max-width: 640px;
+}
+
+.status-panel .btn {
+  margin-top: 14px;
+}
+
+.status-result {
+  margin: 18px 0 0;
+  color: #1c1c1c;
+}
+
+.status-result h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.status-result dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+}
+
+.request-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.request-card {
+  padding: 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.request-card h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.status-label.approved {
+  color: #237a3b;
+}
+
+.status-label.rejected {
+  color: #a83232;
+}
+
+.request-card dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 5px 10px;
+  font-size: 0.9rem;
+}
+
+.request-card dt {
+  font-weight: 600;
+}
+
+.request-card dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ----- Approver dashboard ----- */
+.approver-login {
+  max-width: 440px;
+}
+
+.approver-login h2 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.login-error {
+  margin-top: 12px;
+  color: #a83232;
+  font-size: 0.9rem;
+}
+
+.approver-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sign-out-btn {
+  padding: 7px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #1c1c1c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sign-out-btn:hover {
+  background: #f0f0f0;
+}
+
+.approver-panel {
+  padding: 22px;
+}
+
+.approver-panel[hidden],
+.approver-login[hidden] {
+  display: none;
+}
+
+.approver-notice {
+  margin: 0 0 14px;
+}
+
+.approver-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.leave-type {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.leave-type-emergency { background: #fff0e5; color: #a54800; }
+.leave-type-sick { background: #e8f3ff; color: #145a9e; }
+.leave-type-maternity { background: #fce8f1; color: #9c285e; }
+.leave-type-paternity { background: #e9e8ff; color: #4940a3; }
+.leave-type-vacation { background: #e5f5e9; color: #26733b; }
+.leave-type-solo-parent { background: #fff6d9; color: #805e00; }
+.leave-type-study { background: #e1f5f4; color: #176b67; }
+.leave-type-other { background: #eeeeee; color: #444444; }
+
+.leave-status-label {
+  color: #555555;
+  font-weight: 500;
+}
+
+.approver-card dl {
+  grid-template-columns: 110px 1fr;
+}
+
+.approver-card dl dd:first-of-type {
+  font-weight: 700;
+}
+
+.approver-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.decision-btn {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.decision-btn.approved {
+  background: #237a3b;
+}
+
+.decision-btn.rejected {
+  background: #a83232;
+}
+
+.decision-btn:hover {
+  filter: brightness(0.9);
+}
+
+.decision-btn:focus-visible {
+  outline: 3px solid #1c1c1c;
+  outline-offset: 2px;
+}
+
+.decision-status {
+  font-weight: 700;
+}
+
+.decision-status.approved {
+  color: #237a3b;
+}
+
+.decision-status.rejected {
+  color: #a83232;
+}
+
+.empty-state {
+  color: #666;
+  padding: 12px 0;
+}
+
+/* ----- Utility ----- */
+a {
+  color: #1c1c1c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #555;
+}
+
+/* ----- Responsive Helpers ----- */
+@media (max-width: 600px) {
+  .topbar .inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .topbar nav a {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 20px 16px 48px;
+  }
+
+  .approver-card dl {
+    grid-template-columns: 90px 1fr;
+  }
+}</style>
 </head>
 <body>
   <header class="topbar">
