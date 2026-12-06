@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Status | LYFJSHS Teachers Leave Request System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <div class="brand">Teachers Leave Request<small>Luis Y. Ferrer Jr. Senior High School (LYFJSHS)</small></div>
+      <nav aria-label="Main">
+        <a href="index.html">File Leave</a>
+        <a href="status.html" aria-current="page">Check status</a>
+        <a href="approver.html">Approver dashboard</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Check leave request status</h1>
+    <p class="lead">Enter your School ID to see requests saved in this browser.</p>
+    <section class="panel status-panel" aria-label="Request status lookup">
+      <form id="status-form">
+        <label for="status-teacher-id">ID number (School ID)</label>
+        <input id="status-teacher-id" name="teacher_id" type="text" required autocomplete="off">
+        <button class="btn" type="submit">Check status</button>
+      </form>
+      <div id="status-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      <div id="status-results" class="request-list" aria-live="polite"></div>
+      <p class="hint">Requests are stored only in this browser and may not appear on another device.</p>
+    </section>
+  </main>
+</body>
+</html>
