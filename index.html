@@ -27,6 +27,26 @@ body {
   line-height: 1.6;
   padding: 0;
   min-height: 100vh;
+  position: relative;
+}
+
+/* ----- Blurred school photo background ----- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;               /* hides the blurry edges */
+  background: url("school-bg.jpg") center / cover no-repeat;
+  filter: blur(8px);          /* increase for more blur */
+  z-index: -2;
+}
+
+/* White overlay so text stays readable */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);  /* lower = photo more visible */
+  z-index: -1;
 }
 
 /* ----- Topbar ----- */
