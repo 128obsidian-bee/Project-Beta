@@ -63,6 +63,44 @@ body {
   margin-top: -2px;
 }
 
+/* ----- School logo in navigation bar ----- */
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar .brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.topbar .brand-text {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+@media (max-width: 600px) {
+  .topbar .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar .brand {
+    gap: 10px;
+  }
+
+  .topbar .brand-text {
+    font-size: 1.05rem;
+  }
+}
+
 .topbar nav {
   display: flex;
   gap: 4px;
@@ -730,7 +768,10 @@ a:hover {
 <body>
   <header class="topbar">
     <div class="inner">
-      <div class="brand">Teachers Leave Request<small>Luis Y. Ferrer Jr. Senior High School (LYFJSHS)</small></div>
+      <div class="brand">
+        <img class="brand-logo" src="luis_logo.jpg" alt="Luis Y. Ferrer Jr. Senior High School official logo" width="44" height="44">
+        <span class="brand-text">Teachers Leave Request<small>Luis Y. Ferrer Jr. Senior High School (LYFJSHS)</small></span>
+      </div>
       <nav aria-label="Main">
         <a href="index.html">File Leave</a>
         <a href="status.html">Check status</a>
